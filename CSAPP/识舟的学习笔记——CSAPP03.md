@@ -299,7 +299,17 @@ jump类指令在条件码满足条件时就会跳转。格式是jX Src1, Src2这
 | ja   | ~CF&~ZF        | Above (unsigned)          |
 | jb   | CF             | Below (unsigned)          |
 
+##### Conditional Moves
+
+条件移动优化则是另一种常见的实现方式，如果说jump是先判断条件然后跳转，那么Conditional Moves则是先把两种分支的结构计算出来，然后再根据判断结果选择使用需要的结果。反直觉的是，这种看似浪费时间的做法反而更有效率，这与性能优化有关。因此，如果分支的计算都比较简单安全，GCC就会使用Conditional Moves。
+
 #### Loops
+
+C语言主要使用3种不同的循环，while循环和for循环以及用的比较少的do-while循环。
+
+##### Do-While
+
+do-while循环关键词是do，其会先执行程序，然后判断是否重复循环
 
 #### Switch Statements
 
