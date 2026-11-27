@@ -307,9 +307,54 @@ jump类指令在条件码满足条件时就会跳转。格式是jX Src1, Src2这
 
 C语言主要使用3种不同的循环，while循环和for循环以及用的比较少的do-while循环。
 
-##### Do-While
+##### Do-While和While
 
-do-while循环关键词是do，其会先执行程序，然后判断是否重复循环
+do-while循环关键词是do，其会先执行程序，然后判断是否重复循环，而while是先判断，再循环。总体而言，do-while循环相比之下和底层汇编代码的逻辑更相似，因此while也可以用do-while来实现。
+
+##### for
+
+之前我们已经知道，各种循环都可以使用while来表示，for也不例外。
+
+for的版本：
+
+```
+for(Init; Test; Update) {
+	Body
+}
+```
+
+while的版本：
+
+```
+Init;
+while(Test) {
+	Body
+	Update;
+}
+```
 
 #### Switch Statements
 
+C语言中我们能做的最底层的控制也只是跳转和测试，因此有C代码中的操作没有对应的语句。我们以switch为例来看看再怎么用汇编实现这些操作。
+
+switch的形式：
+
+```
+switch(x) {
+	case val_0:
+		Block 0
+	case val_1:
+		Block 1
+		···
+	case val_n-1:
+		Block n-1
+}
+```
+
+实际在汇编语言中先会有一句`goto *JTab[x]`
+
+然后会跳转到一个JTab表，里面从上往下存放着目标地址Targ0，Targ1，...，Targn-1。每个目标地址对应一个代码块Block 0，Block 1，...，Block n-1。
+
+通过将每一个代码块的地址组织成类似数组的结构，从而加快判断和访问速度。
+
+PS：对于case的条件范围比较大或者条件比较稀疏时，JTab其实会对数据进行归一化处理，同时使用if-else树来实现log(n)级别的查找优化。
